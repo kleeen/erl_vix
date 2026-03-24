@@ -14,6 +14,7 @@ deps:
 clean:
 	$(REBAR) clean
 	make -C c_src clean
+	find c_src -type f -name "*.d" -delete
 
 distclean: clean
 	rm -rf _build rebar.lock erl_crash.dump

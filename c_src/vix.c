@@ -112,9 +112,8 @@ static ErlNifFunc nif_funcs[] = {
     {"nif_image_remove_metadata", 2, nif_image_remove_metadata, 0},
 
     /* VipsOperation */
-    /* should these be ERL_NIF_DIRTY_JOB_IO_BOUND? */
     {"nif_vips_operation_call", 2, nif_vips_operation_call,
-     ERL_NIF_DIRTY_JOB_IO_BOUND},
+     ERL_NIF_DIRTY_JOB_CPU_BOUND},
     {"nif_vips_operation_get_arguments", 1, nif_vips_operation_get_arguments,
      ERL_NIF_DIRTY_JOB_CPU_BOUND},
     {"nif_vips_operation_list", 0, nif_vips_operation_list,

@@ -75,6 +75,11 @@
     to_png/2
 ]).
 
+%% Validation
+-export([
+    is_image/1
+]).
+
 %% Enum helpers
 -export([
     enum_value/2,
@@ -373,6 +378,19 @@ to_png(Image) ->
 -spec to_png(reference(), [{binary(), term()}]) -> {ok, binary()} | {error, term()}.
 to_png(Image, Opts) ->
     save_to_buffer(<<"pngsave_buffer">>, Image, Opts).
+
+%%====================================================================
+%% Validation
+%%====================================================================
+
+%% @doc Returns true if the binary contains a recognizable image format.
+%% Uses libvips magic-byte detection (same as new_from_buffer/thumbnail_buffer).
+-spec is_image(binary()) -> boolean().
+is_image(Buffer) when is_binary(Buffer) ->
+    case erl_vix_nif:nif_foreign_find_load_buffer(Buffer) of
+        {ok, _} -> true;
+        {error, _} -> false
+    end.
 
 %%====================================================================
 %% Introspection & config

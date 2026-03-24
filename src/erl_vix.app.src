@@ -1,0 +1,8 @@
+{application, erl_vix, [
+    {description, "Erlang wrapper for libvips image processing via NIF"},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {applications, [kernel, stdlib]},
+    {env, []},
+    {modules, [erl_vix, erl_vix_nif]}
+]}.
